@@ -1,6 +1,10 @@
 # Simuletic Fall Detector
 
-**Detects a person lying on the floor after a fall, with a 2-second stays-down alarm.**
+**CCTV fall detection with D-FINE Nano and Small.** The detector identifies a person lying on the floor. The example alarm uses a two-second persistence rule.
+
+[Compare ONNX models, evaluation results and commercial licensing](https://simuletic.com/models/fall-detection-model?utm_source=github&utm_medium=referral&utm_campaign=fall_detector&utm_content=overview) · [Calculate false alerts per camera-hour](https://simuletic.com/tools/false-alarms-per-camera-hour?utm_source=github&utm_medium=referral&utm_campaign=fall_detector&utm_content=measurement)
+
+A frame false-positive rate counts frames. It cannot predict operator workload without a rule for merging repeat alerts and a measurement of usable camera-hours.
 
 The model finds a **person lying on the ground or floor** (fallen, collapsed) in CCTV-style video, and tells them apart from
 people who are standing, sitting, bending, kneeling or crouching. Trained **only on synthetic images**; tested on real,
@@ -18,7 +22,9 @@ staged footage from homes it has never seen.
 - **Try it:** [Kaggle notebook on a real test set](https://www.kaggle.com/code/simuletic/fall-detection-on-real-footage-synthetic-trained)
 - **Licence:** **Code:** [Apache-2.0](LICENSE). **Model weights** (on Hugging Face and Kaggle): CC BY-NC 4.0, non-commercial research and evaluation only. See [Commercial use](#commercial-use-and-the-pro-model).
 
-## Results on real footage (mean of 2 seeds, never the best one)
+## Results on real footage
+
+Averages use two training seeds for Small and three for Nano. The ranges show variation between seeds.
 
 | | Small | **Nano (recommended)** |
 |---|---|---|
@@ -117,19 +123,14 @@ How they score:
 ## Training data
 
 The model was trained only on synthetic CCTV-style images made by Simuletic: the
-[CCTV Fall Detection dataset](https://simuletic.com/datasets?utm_source=github&utm_medium=readme&utm_campaign=fall-detector)
-(free sample on [Hugging Face](https://huggingface.co/datasets/Simuletic/CCTV_Incident_Dataset_Fall_Lying_Down_Detection),
-[Kaggle](https://www.kaggle.com/datasets/simuletic/cctv-incident-dataset-fall-and-lying-down-detection) and
-[GitHub](https://github.com/Simuletic/cctv-fall-detection-dataset)) plus targeted top-ups: people lying end-on to the
+[CCTV Fall Detection dataset](https://simuletic.com/datasets/cctv-fall-incident-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=fall_detector&utm_content=training)
+(see the [60-image box sample](https://github.com/Simuletic/cctv-fall-detection-dataset) for the label format) plus targeted top-ups: people lying end-on to the
 camera or partly hidden by furniture, and look-alikes such as bending, kneeling and crouching. No real people and
 no real footage were used for training.
 
 ## Commercial use and the Pro model
 
-These weights are for non-commercial research and evaluation. For products, pilots or any commercial use, Simuletic
-offers a **Pro model**: trained on 10k+ images (more night infrared, camera angles and look-alikes), edge builds,
-a commercial licence, support, and optional fine-tuning on your own camera views.
-Contact us at [simuletic.com/contact](https://simuletic.com/contact?utm_source=github&utm_medium=readme&utm_campaign=fall-detector).
+The model weights use CC BY-NC 4.0. Contact Simuletic about commercial use, pilots, edge builds or a Pro model trained for your camera views. [Request deployment terms](https://simuletic.com/contact?utm_source=github&utm_medium=referral&utm_campaign=fall_detector&utm_content=licensing).
 
 ## Credits
 
